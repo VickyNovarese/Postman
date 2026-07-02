@@ -1,0 +1,4910 @@
+{
+  "info": {
+    "_postman_id": "01d7a2db-10c4-4ae3-98cf-b9b25f90c693",
+    "name": "GX2-28478 | Trello (API) | Cards | Crear, Modificar, Mover y Eliminar Tarjetas de un Tablero",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25647025",
+    "_collection_link": "https://go.postman.co/collection/25647025-01d7a2db-10c4-4ae3-98cf-b9b25f90c693?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "PRECONDICIONES",
+      "item": [
+        {
+          "name": "Crear Tablero Trello",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"Idboard\",body.id)\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/boards/?name=Tablero de trello&key={{Key}}&token={{Token}}&idOrganization=6751c79bac0296eff0077270",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Tablero de trello"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "idOrganization",
+                  "value": "6751c79bac0296eff0077270"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Lista Backlog",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idBacklogList\",body.id)\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/lists?name=backlog&idBoard={{Idboard}}&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "backlog"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{Idboard}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Lista Active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idActiveList\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/lists?name=active&idBoard={{Idboard}}&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "active"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{Idboard}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Lista Done",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idDoneList\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/lists?name=Done&idBoard={{Idboard}}&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Done"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{Idboard}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CARTAS",
+      "item": [
+        {
+          "name": "Crear Carta Supermercado en  Backlog",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idSupermercadoCard\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idBacklogList}}&key={{Key}}&token={{Token}}&name=Supermercado",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idBacklogList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Supermercado"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Carta Carniceria en Backlog",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idCarniceria\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idBacklogList}}&key={{Key}}&token={{Token}}&name=Carniceria",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idBacklogList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Carniceria"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Carta Verduleria en Backlog",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idVerduleria\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idBacklogList}}&key={{Key}}&token={{Token}}&name=Verduleria",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idBacklogList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Verduleria"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Carta Regalo en Active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idRegalo\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idActiveList}}&key={{Key}}&token={{Token}}&name=Regalo",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idActiveList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Regalo"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Carta Plantas en Active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idPlantas\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idActiveList}}&key={{Key}}&token={{Token}}&name=Plantas",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idActiveList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Plantas"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Carta Bebidas en Active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idBbebidas\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idActiveList}}&key={{Key}}&token={{Token}}&name=Bebidas",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idActiveList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Bebidas"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Carta Postres en Done",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idPostres\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idDoneList}}&key={{Key}}&token={{Token}}&name=Postres",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idDoneList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Postres"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Carta Dulces en Done",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idDulces\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idDoneList}}&key={{Key}}&token={{Token}}&name=Dulces",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idDoneList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Dulces"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Carta de Licores en Done",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idLicores\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idDoneList}}&key={{Key}}&token={{Token}}&name=Licores",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idDoneList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Licores"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC22: Validar poder obtener un carta creada en el frontend con un GET en el backend",
+      "item": [
+        {
+          "name": "Obtener una carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"status code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"validate card id\",()=>{\r",
+                  "    pm.expect(body).to.have.property(\"id\")\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"validate no description\",()=>{\r",
+                  "    pm.expect(body.desc).to.eql(\"\")\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{dom}}/cards/{{idBbebidas}}?key={{Key}}&token={{Token}}",
+              "host": [
+                "{{dom}}"
+              ],
+              "path": [
+                "cards",
+                "{{idBbebidas}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC23: Validar poder obtener una checklist creada en el frontend con un GET en el backend.",
+      "item": [
+        {
+          "name": "Obtener una checklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idChecklistTipoDeBebidas\")\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "\r",
+                  "})\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idChecklistTipoDeBebidas}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idChecklistTipoDeBebidas}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC24: Validar poder obtener un checkitem creado en el frontend con un GET en el backend.",
+      "item": [
+        {
+          "name": "Obtener un checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})\r",
+                  "\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idChecklistTipoDeBebidas}}/checkItems/{{idCheckitemCocaCola}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idChecklistTipoDeBebidas}}",
+                "checkItems",
+                "{{idCheckitemCocaCola}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC25: Validar poder obtener varios checkitems creados en el frontend con un GET en el backend.",
+      "item": [
+        {
+          "name": "Obtener varios checkitems",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body =pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"body.name\",()=>{\r",
+                  "    pm.expect(body[0].name).to.eql(\"Coca Cola\")\r",
+                  "    pm.expect(body[1].name).to.eql(\"Seven Up\")\r",
+                  "    pm.expect(body[2].name).to.eql(\"Pepsi\")\r",
+                  "\r",
+                  "\r",
+                  "})\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{dom}}/checklists/{{idChecklistTipoDeBebidas}}/checkItems?key={{Key}}&token={{Token}}",
+              "host": [
+                "{{dom}}"
+              ],
+              "path": [
+                "checklists",
+                "{{idChecklistTipoDeBebidas}}",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC26: Validar poder obtener un member agregado en la carta desde el frontend con un GET en el backend.",
+      "item": [
+        {
+          "name": "Obtener un miembro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "    pm.test(\"status code 200\", () => {\r",
+                  "        pm.response.to.have.status(200);\r",
+                  "    });\r",
+                  "\r",
+                  "    pm.test(\"validate id board\", () => {\r",
+                  "        pm.expect(body).to.have.property(\"idBoards\");\r",
+                  "    });\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/members/6751c2af3778f4abce1892bd?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "members",
+                "6751c2af3778f4abce1892bd"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC27: Validar poder obtener la descripcion de una carta desde el backend.",
+      "item": [
+        {
+          "name": "Obtener descripcion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body =pm.response.json()\r",
+                  "pm.test(\"Validate to have description\",()=>{\r",
+                  "    pm.expect(body.badges.description).to.be.false\r",
+                  "    pm.expect(body).to.have.property(\"id\")\r",
+                  "\r",
+                  "})\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Status code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idBbebidas}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idBbebidas}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC28: Validar poder obtener un comentario de una carta desde el backend.",
+      "item": [
+        {
+          "name": "Obtener comentario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idBbebidas}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idBbebidas}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC29: Validar poder obtener el label de una carta.",
+      "item": [
+        {
+          "name": "Obtener Label",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idLabelGreen\")\r",
+                  "\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"Validate label Id exist\",()=>{\r",
+                  "    pm.expect(body).to.have.property(\"id\")\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/labels/{{idLabelGreen}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "labels",
+                "{{idLabelGreen}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC30: Validar NO poder obtener una carta eliminada.",
+      "item": [
+        {
+          "name": "No obtener carta eliminada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar error por carta eliminada\", function () {\r",
+                  "    // Verifica que el código de estado sea 404\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "    // Intenta analizar el cuerpo de la respuesta como texto\r",
+                  "    let responseBody;\r",
+                  "    try {\r",
+                  "        responseBody = pm.response.json();\r",
+                  "        // Si es JSON, valida el mensaje esperado en el contenido\r",
+                  "        pm.expect(responseBody.message).to.include(\"The requested resource was not found.\");\r",
+                  "    } catch (e) {\r",
+                  "        // Si no es JSON, analiza como texto\r",
+                  "        responseBody = pm.response.text();\r",
+                  "        pm.expect(responseBody).to.include(\"The requested resource was not found.\");\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/6776ed57a00bb2c745472b95?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "6776ed57a00bb2c745472b95"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC31: Validar NO poder obtener una checklist eliminada.",
+      "item": [
+        {
+          "name": "No obtener checklist eliminada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar error por carta eliminada\", function () {\r",
+                  "    // Verifica que el código de estado sea 404\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "    // Intenta analizar el cuerpo de la respuesta como texto\r",
+                  "    let responseBody;\r",
+                  "    try {\r",
+                  "        responseBody = pm.response.json();\r",
+                  "        // Si es JSON, valida el mensaje esperado en el contenido\r",
+                  "        pm.expect(responseBody.message).to.include(\"The requested resource was not found.\");\r",
+                  "    } catch (e) {\r",
+                  "        // Si no es JSON, analiza como texto\r",
+                  "        responseBody = pm.response.text();\r",
+                  "        pm.expect(responseBody).to.include(\"The requested resource was not found.\");\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6776eeb86f6fcfd3d214aa0e?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6776eeb86f6fcfd3d214aa0e"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC32: Validar NO poder obtener un checkitem eliminado.",
+      "item": [
+        {
+          "name": "Checkitem eliminado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar error por carta eliminada\", function () {\r",
+                  "    // Verifica que el código de estado sea 404\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "    // Intenta analizar el cuerpo de la respuesta como texto\r",
+                  "    let responseBody;\r",
+                  "    try {\r",
+                  "        responseBody = pm.response.json();\r",
+                  "        // Si es JSON, valida el mensaje esperado en el contenido\r",
+                  "        pm.expect(responseBody.message).to.include(\"model not found\");\r",
+                  "    } catch (e) {\r",
+                  "        // Si no es JSON, analiza como texto\r",
+                  "        responseBody = pm.response.text();\r",
+                  "        pm.expect(responseBody).to.include(\"model not found\");\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6777d2588d4eb891e62b1833/checkItems/6777d2956714d325894ddc9f?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6777d2588d4eb891e62b1833",
+                "checkItems",
+                "6777d2956714d325894ddc9f"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC33: Validar NO poder obtener ningun member si no esta agregado a la carta.",
+      "item": [
+        {
+          "name": "No obtener ningun member",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "\r",
+                  "    \r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idLicores}}/members?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idLicores}}",
+                "members"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC34: Validar NO obtener ninguna carta de una lista vacia.",
+      "item": [
+        {
+          "name": "No obtener carta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/lists/{{idActiveList}}/cards?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "lists",
+                "{{idActiveList}}",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC35: Validar poder obtener una carta despues de haber sido modificado el nombre.",
+      "item": [
+        {
+          "name": "Obtener carta con distinto nombre",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200 ok\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idLicores}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idLicores}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC36: Validar poder crear una carta desde el backend y obtener esa carta con un GET.",
+      "item": [
+        {
+          "name": "Crear carta en back",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"Validate id card\",()=>{\r",
+                  "    pm.expect(body).to.have.property(\"id\")\r",
+                  "})\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"idElectrodomesticos\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idActiveList}}&key={{Key}}&token={{Token}}&name=Electromesticos",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idActiveList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Electromesticos"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200 \",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"validate no description\",()=>{\r",
+                  "    pm.expect(body.badges.description).to.eql(false)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idElectrodomesticos}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idElectrodomesticos}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC37: Validar poder crear una checklist en la carta desde el backend y obtenerla con un GET.",
+      "item": [
+        {
+          "name": "Crear Checklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idPostresCard}}/checklists?key={{Key}}&token={{Token}}&name=Tiramisu",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idPostresCard}}",
+                "checklists"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Tiramisu"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener checklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idPostres}}/checklists?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idPostres}}",
+                "checklists"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC38: Validar poder crear un checkitem dentro de la checklist desde el backend y obtener el checkitem con un GET.",
+      "item": [
+        {
+          "name": "Crear Checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idTiramisuChecklist}}/checkItems?name=Queso crema&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idTiramisuChecklist}}",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Queso crema"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener Checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idTiramisuChecklist}}/checkItems/{{idQuesoCrema}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idTiramisuChecklist}}",
+                "checkItems",
+                "{{idQuesoCrema}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC39: Validar poder crear una carta con nombre alfanumerico y que contenga emojis y obtener en el back con un GET.",
+      "item": [
+        {
+          "name": "Carta alfanumerica y emojis",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idActiveList}}&key={{Key}}&token={{Token}}&name=Recuerdos123🥰🙂🤗😑😐",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idActiveList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Recuerdos123🥰🙂🤗😑😐"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/6777f10999f69d7117bec32d?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "6777f10999f69d7117bec32d"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC40: Validar NO poder crear un checkitem en una checklist que no existe.",
+      "item": [
+        {
+          "name": "Checkitem en checklist inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 400\",()=>{\r",
+                  "    pm.response.to.have.status(400)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6772624998b820e17e84933i/checkItems?name=Gelatina&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6772624998b820e17e84933i",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Gelatina"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC41: Validar NO poder crear una carta en una lista con ID invalido.",
+      "item": [
+        {
+          "name": "Lista con ID invalido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar error por lista inexistente\", function () {\r",
+                  "    // Verifica que el código de estado sea 400\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "    // Intenta analizar el cuerpo de la respuesta como texto\r",
+                  "    let responseBody;\r",
+                  "    try {\r",
+                  "        responseBody = pm.response.json();\r",
+                  "        // Si es JSON, valida el mensaje esperado en el contenido\r",
+                  "        pm.expect(responseBody.message).to.include(\"invalid value for idList\");\r",
+                  "    } catch (e) {\r",
+                  "        // Si no es JSON, analiza como texto\r",
+                  "        responseBody = pm.response.text();\r",
+                  "        pm.expect(responseBody).to.include(\"invalid value for idList\");\r",
+                  "    }\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList=6762c1afdec&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "6762c1afdec"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC42: Validar NO poder obtener una carta creada con un GET despues de haber sido eliminada.",
+      "item": [
+        {
+          "name": "Crer carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idFotos\",body.id)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idActiveList}}&key={{Key}}&token={{Token}}&name=Fotos",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idActiveList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Fotos"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"status code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"empty body\",()=>{\r",
+                  "    pm.expect(body).to.have.property(\"limits\")\r",
+                  "    pm.expect(body.limits).to.be.an(\"object\").that.is.empty\r",
+                  "\r",
+                  "})\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idFotos}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idFotos}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener carta eliminada",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/6777fd17615c30ecd18f5442?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "6777fd17615c30ecd18f5442"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC43: Validar poder agregar un member a la carta , borrarlo y NO obtener el member con un GET en el backend.",
+      "item": [
+        {
+          "name": "Agregar member",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idPlantas}}/idMembers?key={{Key}}&token={{Token}}&value=6751c2af3778f4abce1892bd",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idPlantas}}",
+                "idMembers"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "value",
+                  "value": "6751c2af3778f4abce1892bd"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener Member",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idPlantas}}/members?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idPlantas}}",
+                "members"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC44: Validar poder modificar una carta desde el backend.",
+      "item": [
+        {
+          "name": "Modificar Carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idPlantas}}?key={{Key}}&token={{Token}}&name=Flores",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idPlantas}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Flores"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener Carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idPlantas}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idPlantas}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC45: Validar poder mover una carta de una lista a la otra y obtener con un GET la carta en su nueva lista.",
+      "item": [
+        {
+          "name": "Mover Carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idSupermercadoCard}}?key={{Key}}&token={{Token}}&idList={{idDoneList}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idSupermercadoCard}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{idDoneList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener carta en nueva lista",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/lists/{{idDoneList}}/cards?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "lists",
+                "{{idDoneList}}",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC46: Validar NO poder obtener una checklist eliminada.",
+      "item": [
+        {
+          "name": "Crear checklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists?idCard={{idCarniceria}}&key={{Key}}&token={{Token}}&name=Carne de vaca",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists"
+              ],
+              "query": [
+                {
+                  "key": "idCard",
+                  "value": "{{idCarniceria}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Carne de vaca"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar checklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6780d6e41a03fbcfe75ed7c7?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6780d6e41a03fbcfe75ed7c7"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "No obtener checklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 404\",()=>{\r",
+                  "    pm.response.to.have.status(404)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6780d6e41a03fbcfe75ed7c7?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6780d6e41a03fbcfe75ed7c7"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC47: Validar NO poder obtener un checkitem eliminado.",
+      "item": [
+        {
+          "name": "Crear checklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists?idCard={{idCarniceria}}&key={{Key}}&token={{Token}}&name=Carne de vaca",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists"
+              ],
+              "query": [
+                {
+                  "key": "idCard",
+                  "value": "{{idCarniceria}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Carne de vaca"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "}\r",
+                  ")"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idCarneDeVaca}}/checkItems?name=Asado&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idCarneDeVaca}}",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Asado"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idCarneDeVaca}}/checkItems/6780e1039f0ebbd027f63fbe?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idCarneDeVaca}}",
+                "checkItems",
+                "6780e1039f0ebbd027f63fbe"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "No obtener checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 404\",()=>{\r",
+                  "    pm.response.to.have.status(404)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idCarneDeVaca}}/checkItems/6780e1039f0ebbd027f63fbe?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idCarneDeVaca}}",
+                "checkItems",
+                "6780e1039f0ebbd027f63fbe"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC48: Validar poder crear una carta con nombre alfanumerico y emojis  en el backend y que se vea en el frontend.",
+      "item": [
+        {
+          "name": "Crear carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"status code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"validate card name\",()=>{\r",
+                  "    pm.expect(body.name).to.eql(\"Milanesa123/*😐😑🤗🙂🥰\")\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"validate the card is open\",()=>{\r",
+                  "    pm.expect(body.closed).to.eql(false)\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"validate id number exist\",()=>{\r",
+                  "    pm.expect(body).to.have.property(\"id\")\r",
+                  "})\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idDoneList}}&key={{Key}}&token={{Token}}&name=Milanesa123/*😐😑🤗🙂🥰",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idDoneList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Milanesa123/*😐😑🤗🙂🥰"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC49: Validar poder crear una checklist en la carta desde el backend",
+      "item": [
+        {
+          "name": "Crear checklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/6780dd5d121224d8a9adb49e/checklists?key={{Key}}&token={{Token}}&name=tipo de milanesas",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "6780dd5d121224d8a9adb49e",
+                "checklists"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "tipo de milanesas"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC50: Validar poder crear un chekitem dentro de la checklist en el backend.",
+      "item": [
+        {
+          "name": "Crear Checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idTipoDeMilanesas}}/checkItems?name=Napolitana&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idTipoDeMilanesas}}",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Napolitana"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC51: Validar poder crear un segundo checkitem con status complete y que la barra de progreso quede al 50% desde el backend.",
+      "item": [
+        {
+          "name": "Checkitem Complete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idTipoDeMilanesas}}/checkItems?name=a caballo&key={{Key}}&token={{Token}}&checked=true",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idTipoDeMilanesas}}",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "a caballo"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "checked",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC52: Validar poder borrar un checkitem desde el backend.",
+      "item": [
+        {
+          "name": "Eliminar Checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idTipoDeMilanesas}}/checkItems/6780de91b4a733b44aac2d27?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idTipoDeMilanesas}}",
+                "checkItems",
+                "6780de91b4a733b44aac2d27"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC53: Validar NO poder crear un carta con nombre vacio desde el backend.",
+      "item": [
+        {
+          "name": "No crear carta con nombre vacio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 400\",()=>{\r",
+                  "    pm.response.to.have.status(400)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards?idList={{idActiveList}}&key={{Key}}&token={{Token}}&name",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{idActiveList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC54: Validar crear una checklist con nombre vacío y que por defecto salga con nombre “Checklist”.",
+      "item": [
+        {
+          "name": "Checklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"67782f6423f8f95bf9be8947\",\r\n    \"name\": \"\",\r\n    \"idBoard\": \"6762bea832a1eca0ebb80e43\",\r\n    \"idCard\": \"6762ee1e946fcbf136a89a91\",\r\n    \"pos\": 16384,\r\n    \"checkItems\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idSupermercadoCard}}/checklists?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idSupermercadoCard}}",
+                "checklists"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC55: Validar NO poder crear un checkitem a una checklist con ID inexistente.",
+      "item": [
+        {
+          "name": "Checklist Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 404\",()=>{\r",
+                  "    pm.response.to.have.status(404)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6778e5233354723ad271fcf7/checkItems?name=Jamon cocido&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6778e5233354723ad271fcf7",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Jamon cocido"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC56: Validar NO poder crear un checklitem con nombre vacio desde el backend.",
+      "item": [
+        {
+          "name": "Checklist nueva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists?idCard={{idSupermercadoCard}}&key={{Key}}&token={{Token}}&name=congelados",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists"
+              ],
+              "query": [
+                {
+                  "key": "idCard",
+                  "value": "{{idSupermercadoCard}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "congelados"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Checkitem vacio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 400\",()=>{\r",
+                  "    pm.response.to.have.status(400)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6780e0033c3d2e40c17c39ba/checkItems?name=&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6780e0033c3d2e40c17c39ba",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": ""
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC57: Validar poder crear una checklist con nombre alfanumerico, caracteres especiales , varios emojis y espacios entre ellos.",
+      "item": [
+        {
+          "name": "Crear Checklist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists?idCard={{idRegalo}}&key={{Key}}&token={{Token}}&name=Bufanda 12 $% 🧣🧣🧣",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists"
+              ],
+              "query": [
+                {
+                  "key": "idCard",
+                  "value": "{{idRegalo}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Bufanda 12 $% 🧣🧣🧣"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC58: Validar poder crear un checkitem con nombre alfanumerico ,caracteres especiales,  varios emojis y espacios entre ellos.",
+      "item": [
+        {
+          "name": "Checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idTiramisuChecklist}}/checkItems?name=Lana 47 🧣€~$%&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idTiramisuChecklist}}",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lana 47 🧣€~$%"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC59: Validar poder mover una carta a otra lista desde el beckend.",
+      "item": [
+        {
+          "name": "Mover carta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idPostres}}?key={{Key}}&token={{Token}}&idList={{idBacklogList}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idPostres}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{idBacklogList}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC60: Validar poder mover todas las cartas a otra lista desde el backend.",
+      "item": [
+        {
+          "name": "Mover todas las cartas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/lists/{{idBacklogList}}/moveAllCards?idBoard={{Idboard}}&idList={{idDoneList}}&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "lists",
+                "{{idBacklogList}}",
+                "moveAllCards"
+              ],
+              "query": [
+                {
+                  "key": "idBoard",
+                  "value": "{{Idboard}}"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{idDoneList}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC61: Validar NO poder crear un checkitem con nombre mayor a 16384 caracteres. (16385)",
+      "item": [
+        {
+          "name": "Nombre 16385 caracteres",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 413\",()=>{\r",
+                  "    pm.response.to.have.status(413)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6778ea2a79222188c4921383/checkItems?name=iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6778ea2a79222188c4921383",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC62: Validar NO poder crear un checkitem con numero de pos negativo.",
+      "item": [
+        {
+          "name": "Checkitem pos negativo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 400\",()=>{\r",
+                  "    pm.response.to.have.status(400)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6778ea2a79222188c4921383/checkItems?name=Algodon&key={{Key}}&token={{Token}}&pos=-2",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6778ea2a79222188c4921383",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Algodon"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "pos",
+                  "value": "-2"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC63: Validar poder crear un checkitem con pos: 2 se observe segundo en la checklist.",
+      "item": [
+        {
+          "name": "Checkitem Pos 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6778ea2a79222188c4921383/checkItems?name=Algodon&key={{Key}}&token={{Token}}&pos=2",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6778ea2a79222188c4921383",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Algodon"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "pos",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC65: Validar poder crear un checkitem con pos : BOTTOM y que aparezca ultimo.",
+      "item": [
+        {
+          "name": "Cehckitem  Bottom",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6778ea2a79222188c4921383/checkItems?name=Lino&key={{Key}}&token={{Token}}&pos=bottom",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6778ea2a79222188c4921383",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lino"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "pos",
+                  "value": "bottom"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC64: Validar poder crear un checkitem con pos : TOP y que aparezca primero.",
+      "item": [
+        {
+          "name": "Checkitem Top",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6778ea2a79222188c4921383/checkItems?name=Poliester&key={{Key}}&token={{Token}}&pos=top",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6778ea2a79222188c4921383",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Poliester"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "pos",
+                  "value": "top"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC66: Validar NO poder crear un checkitem con nombre vacio y con status complete.",
+      "item": [
+        {
+          "name": "checkitem vacio complete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 400\",()=>{\r",
+                  "    pm.response.to.have.status(400)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"6779041a5b4243a17c2781bd\",\r\n    \"name\": ,\r\n    \"nameData\": {\r\n        \"emoji\": {}\r\n    },\r\n    \"pos\": 65536,\r\n    \"state\": \"complete\",\r\n    \"due\": null,\r\n    \"dueReminder\": null,\r\n    \"idMember\": null,\r\n    \"idChecklist\": \"6778ea2a79222188c4921383\",\r\n    \"limits\": {}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6778ea2a79222188c4921383/checkItems?name=gorra&key={{Key}}&token={{Token}}&checked=true",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6778ea2a79222188c4921383",
+                "checkItems"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "gorra"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "checked",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC67: Validar poder agregar un member a la carta desde el backend.",
+      "item": [
+        {
+          "name": "Member",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idPostres}}/idMembers?key={{Key}}&token={{Token}}&value=6751c2af3778f4abce1892bd",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idPostres}}",
+                "idMembers"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "value",
+                  "value": "6751c2af3778f4abce1892bd"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC68: Validar poder agregar varios labels a una carta desde el backend.",
+      "item": [
+        {
+          "name": "Label",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idVerduleria}}/idLabels?key={{Key}}&token={{Token}}&value=6762bea8fc78034c2e8cdcf7",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idVerduleria}}",
+                "idLabels"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "value",
+                  "value": "6762bea8fc78034c2e8cdcf7"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC69: Validar poder agregar un comentario a la carta desde el backend y que se vea en el frontend.",
+      "item": [
+        {
+          "name": "Comentario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idVerduleria}}/actions/comments?text=Tomates- Bananas - Mandarina&key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idVerduleria}}",
+                "actions",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "Tomates- Bananas - Mandarina"
+                },
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC70: Validar poder agregar una descripcion a la carta desde el backend y que se vea en el frontend",
+      "item": [
+        {
+          "name": "Agregar un descripcion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idVerduleria}}?key={{Key}}&token={{Token}}&desc=Verduleria Don Juan",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idVerduleria}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "desc",
+                  "value": "Verduleria Don Juan"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC71: Validar poder modificar el nombre de una carta y el color de label.",
+      "item": [
+        {
+          "name": "Nombre carta y label",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idCarniceria}}?key={{Key}}&token={{Token}}&name=Verduleria Feliz&idLabels=6772974f523fb4a3d72fa6bb",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idCarniceria}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Verduleria Feliz"
+                },
+                {
+                  "key": "idLabels",
+                  "value": "6772974f523fb4a3d72fa6bb"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC72: Validar poder modificar el nombre de la checklist.",
+      "item": [
+        {
+          "name": "Nombre checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/{{idTiramisuChecklist}}?key={{Key}}&token={{Token}}&name=Bufandas de doña Maria",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "{{idTiramisuChecklist}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "Bufandas de doña Maria"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC73: Validar poder modificar el nombre de un checkitem y cambiar  status incomplete a complete.",
+      "item": [
+        {
+          "name": "Modificar checkitem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status Code 200\",()=>{\r",
+                  "    pm.response.to.have.status(200)\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"677901b423152a507ada3b2e\",\r\n    \"name\": \"Poliester buena calidad\",\r\n    \"nameData\": {\r\n        \"emoji\": {}\r\n    },\r\n    \"pos\": 1,\r\n    \"state\": \"complete\",\r\n    \"creationMethod\": null,\r\n    \"due\": null,\r\n    \"dueReminder\": null,\r\n    \"idMember\": null,\r\n    \"idChecklist\": \"6778ea2a79222188c4921383\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idTiramisuChecklist}}/checkItem/6777ee8883337831e1ccc372?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idTiramisuChecklist}}",
+                "checkItem",
+                "6777ee8883337831e1ccc372"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC74: Validar poder eliminar una checklist de una carta desde el backend.",
+      "item": [
+        {
+          "name": "New Request",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/checklists/6778ea6185f5e43f98c59259?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "checklists",
+                "6778ea6185f5e43f98c59259"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC75: Validar poder eliminar una carta desde el backend.",
+      "item": [
+        {
+          "name": "Eliminar carta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idCarniceria}}?key={{Key}}&token={{Token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idCarniceria}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28478 | TC76: Validar poder agregar un label color amarillo desde el backend",
+      "item": [
+        {
+          "name": "New Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.trello.com/1/cards/{{idVerduleria}}/idLabels?key={{Key}}&token={{Token}}&value=6772974f523fb4a3d72fa6bb",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "cards",
+                "{{idVerduleria}}",
+                "idLabels"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{Key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{Token}}"
+                },
+                {
+                  "key": "value",
+                  "value": "6772974f523fb4a3d72fa6bb"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.trello.com/1/cards?idList={{idDoneList}}&key={{Key}}&token={{Token}}&name=Torta",
+          "protocol": "https",
+          "host": [
+            "api",
+            "trello",
+            "com"
+          ],
+          "path": [
+            "1",
+            "cards"
+          ],
+          "query": [
+            {
+              "key": "idList",
+              "value": "{{idDoneList}}"
+            },
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            },
+            {
+              "key": "name",
+              "value": "Torta"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \r\n    \"badges\": {\r\n        \"attachmentsByType\": {\r\n            \"trello\": {\r\n                \"board\": 0,\r\n                \"card\": 0\r\n            }\r\n        },\r\n        \"externalSource\": null,\r\n        \"location\": false,\r\n        \"votes\": 0,\r\n        \"viewingMemberVoted\": false,\r\n        \"subscribed\": false,\r\n        \"attachments\": 0,\r\n        \"fogbugz\": \"\",\r\n        \"checkItems\": 0,\r\n        \"checkItemsChecked\": 0,\r\n        \"checkItemsEarliestDue\": null,\r\n        \"comments\": 0,\r\n        \"description\": false,\r\n        \"due\": null,\r\n        \"dueComplete\": false,\r\n        \"lastUpdatedByAi\": false,\r\n        \"start\": null\r\n    },\r\n    \"checkItemStates\": [],\r\n    \"closed\": false,\r\n    \"dueComplete\": false,\r\n    \"dateLastActivity\": \"2024-12-30T10:44:30.759Z\",\r\n    \"desc\": \"\",\r\n    \"descData\": {\r\n        \"emoji\": {}\r\n    }\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.trello.com/1/cards/67727aac0b41eb3fcd7a56f7?key={{Key}}&token={{Token}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "trello",
+            "com"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "67727aac0b41eb3fcd7a56f7"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.trello.com/1/cards/67727aac0b41eb3fcd7a56f7?key={{Key}}&token={{Token}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "trello",
+            "com"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "67727aac0b41eb3fcd7a56f7"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"idList\":\"{{idActiveList}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.trello.com/1/cards/{{idBbebidas}}?key={{Key}}&token={{Token}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "trello",
+            "com"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{idBbebidas}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "Idboard",
+      "value": ""
+    },
+    {
+      "key": "idBacklogList",
+      "value": ""
+    },
+    {
+      "key": "idActiveList",
+      "value": ""
+    },
+    {
+      "key": "idDoneList",
+      "value": ""
+    },
+    {
+      "key": "idSupermercadoCard",
+      "value": ""
+    },
+    {
+      "key": "idCarniceria",
+      "value": ""
+    },
+    {
+      "key": "idVerduleria",
+      "value": ""
+    },
+    {
+      "key": "idRegalo",
+      "value": ""
+    },
+    {
+      "key": "idPlantas",
+      "value": ""
+    },
+    {
+      "key": "idBbebidas",
+      "value": ""
+    },
+    {
+      "key": "idPostres",
+      "value": ""
+    },
+    {
+      "key": "idDulces",
+      "value": ""
+    },
+    {
+      "key": "idLicores",
+      "value": ""
+    },
+    {
+      "key": "idFotos",
+      "value": ""
+    },
+    {
+      "key": "idChecklistTipoDeBebidas",
+      "value": ""
+    },
+    {
+      "key": "idCheckitemCocaCola",
+      "value": "6776a83ddd3f25130affe6ab"
+    },
+    {
+      "key": "idLabelGreen",
+      "value": "6762bea8fc78034c2e8cdcf7"
+    },
+    {
+      "key": "idElectrodomesticos",
+      "value": "677fe5bff923166c0b623cf0"
+    },
+    {
+      "key": "idPostresCard",
+      "value": "6763e232ec3a5ed6c78ca906"
+    },
+    {
+      "key": "idTiramisuChecklist",
+      "value": "6777ed3808c6362e8af2acd9"
+    },
+    {
+      "key": "idQuesoCrema",
+      "value": "6777ee8883337831e1ccc372"
+    },
+    {
+      "key": "idCarneDeVaca",
+      "value": "6780d8e0e22e1daddbb80fca"
+    },
+    {
+      "key": "idAsadoCheckitem",
+      "value": "6780d95aec7438daa8a4293b"
+    },
+    {
+      "key": "idTipoDeMilanesas",
+      "value": "6780dd9f1c53826c43d14c58"
+    }
+  ]
+}

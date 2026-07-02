@@ -1,0 +1,873 @@
+{
+  "info": {
+    "_postman_id": "e4ba35f5-582b-49fa-b411-be215cec13ea",
+    "name": "BOOK STORE",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25647025",
+    "_collection_link": "https://go.postman.co/collection/25647025-e4ba35f5-582b-49fa-b411-be215cec13ea?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "TC 1 -  Validate the user register succesfully",
+      "item": [
+        {
+          "name": "Registrar usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"El usuario se registro\", ()=> {\r",
+                  "pm.response.to.have.status(201)\r",
+                  "});\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"userId\",body.userID)"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"FirstName\":\"MARIA EUGENIA\",\r\n   \"LastName\":\"NOVARESE\",\r\n\"userName\": \"Ma120313\",\r\n  \"password\": \"Ma120313%\"\r\n}\r\n"
+            },
+            "url": {
+              "raw": "https://demoqa.com/account/v1/User",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "account",
+                "v1",
+                "User"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC2 - Validate the user don´t register successfully",
+      "item": [
+        {
+          "name": "No Registration user exists",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Debería registrarse un nuevo usuario\", ()=> {\r",
+                  "pm.expect.status.to.be(200)\r",
+                  "});\r",
+                  "pm.collectionVariables.set(\"key\", body.k)\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userName\": \"\",\r\n  \"password\": \"\"\r\n}\r\n"
+            },
+            "url": {
+              "raw": "{{domdemoqa}}Account/v1/user",
+              "host": [
+                "{{domdemoqa}}Account"
+              ],
+              "path": [
+                "v1",
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "No Registration wrong password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Debería registrarse un nuevo usuario\", ()=> {\r",
+                  "pm.expect.status.to.be(200)\r",
+                  "});\r",
+                  "pm.collectionVariables.set(\"key\", body.k)\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userName\": \"PCuello32\",\r\n  \"password\": \"Pcuello32\"\r\n}\r\n\r\n"
+            },
+            "url": {
+              "raw": "{{domdemoqa}}Account/v1/user",
+              "host": [
+                "{{domdemoqa}}Account"
+              ],
+              "path": [
+                "v1",
+                "user"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC 3 - Validate The user logs in succesfully",
+      "item": [
+        {
+          "name": "generar token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Debería generarse un token\")\r",
+                  "pm.response.to.have.status(200)\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"token\",body.token)\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"FirstName\":\"MARIA\",\r\n   \"LastName\":\"LAMAS\",\r\n\"userName\": \"MLAMAS\",\r\n  \"password\": \"Mlamas12%\"\r\n}"
+            },
+            "url": {
+              "raw": "https://demoqa.com/Account/v1/GenerateToken",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "Account",
+                "v1",
+                "GenerateToken"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Authorized",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "\r",
+                  "pm.test(\"Debería loguearse correctamente\",()=>{\r",
+                  "pm.response.text(true)\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"FirstName\":\"MARIA EUGENIA\",\r\n   \"LastName\":\"NOVARESE\",\r\n\"userName\": \"Ma120313\",\r\n  \"password\": \"Ma120313%\",\r\n  \"userId\": \"9b183216-64fe-4c4e-8199-f6cde187dd4a\"\r\n}\r\n\r\n"
+            },
+            "url": {
+              "raw": "https://demoqa.com/Account/v1/Authorized",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "Account",
+                "v1",
+                "Authorized"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC 4 - The user tries to log in with invalid credentials",
+      "item": [
+        {
+          "name": "No token generated",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"No se genera un token\")\r",
+                  "pm.response.to.have.status(400)\r",
+                  "\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userName\": \"\",\r\n  \"password\": \"\"\r\n}\r\n"
+            },
+            "url": {
+              "raw": "https://demoqa.com/Account/v1/GenerateToken",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "Account",
+                "v1",
+                "GenerateToken"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Not Authorized",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body= pm.response.json()\r",
+                  "\r",
+                  "const password = body.password\r",
+                  "const username = body.username\r",
+                  "\r",
+                  "pm.test(\"Usuario y contraseña requeridos\",()=>{\r",
+                  "  pm.response.to.have.status(400)  \r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userName\":0,\r\n  \"password\": \"mmm\"}\r\n"
+            },
+            "url": {
+              "raw": "https://demoqa.com/Account/v1/Authorized",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "Account",
+                "v1",
+                "Authorized"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC 5 - The user check the content of the collection",
+      "item": [
+        {
+          "name": "Buscar Usuario autorizado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"El usuario fue encontrado\", ()=> {\r",
+                  "pm.response.to.have.status(200)\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {}
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://demoqa.com/Account/v1/user/{{userId}}",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "Account",
+                "v1",
+                "user",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC6 | the user deletes his/her account.",
+      "item": [
+        {
+          "name": "Delete User account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"El usuario fue eliminado\", ()=> {\r",
+                  "pm.response.to.have.status(204)\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {}
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://demoqa.com/Account/v1/user/{{userId}}",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "Account",
+                "v1",
+                "user",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener todos los libros",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"isbn\":9781449325863\r\n}"
+            },
+            "url": {
+              "raw": "https://demoqa.com/BookStore/v1/Books",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "BookStore",
+                "v1",
+                "Books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Selecciona un libro mediante el ISBN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.test(\"Deberia seleccionarse un libro\",()=>{\r",
+                  "pm.response.expect.to.be(200)\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://demoqa.com/BookStore/v1/Book?ISBN=9781449325862",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "BookStore",
+                "v1",
+                "Book"
+              ],
+              "query": [
+                {
+                  "key": "ISBN",
+                  "value": "9781449325862"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Registrar Libros",
+      "item": [
+        {
+          "name": "Obtener todos los libros del usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  " \r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyTmFtZSI6Ik1hMTIwMzEzIiwicGFzc3dvcmQiOiJNYTEyMDMxMyUiLCJpYXQiOjE2ODA5OTIyMTB9.3AOv_hhP325Mhh--SVypT-IYQUPZTNiViisNWChz3Sc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://demoqa.com/Account/v1/user/{{userId}}",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "Account",
+                "v1",
+                "user",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modifica el ISBN Copy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.response\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"isbn\":\"9781449331818\",\r\n        \"userId\":\"c598275e-4ba8-4b2e-8298-77444b65be25\"\r\n   \r\n\r\n}"
+            },
+            "url": {
+              "raw": "https://demoqa.com/BookStore/v1/Books/9781449365035",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "BookStore",
+                "v1",
+                "Books",
+                "9781449365035"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borra un libro del usuario por ISBN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyTmFtZSI6Ik1hMTIwMzEzIiwicGFzc3dvcmQiOiJNYTEyMDMxMyUiLCJpYXQiOjE2ODA5OTQ5OTd9.Zbp8mgSehe98hxkZyuq5xCDEhLUj3BvI7ZL3lrJ1kYU",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n  \"isbn\":\"9781449331818\",\r\n  \"userId\":\"d84d58be-b050-45be-8a8c-39f8834d791a\"\r\n}\r\n\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://demoqa.com/BookStore/v1/Book",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "BookStore",
+                "v1",
+                "Book"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borra todos los libros del usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.response\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n\r\n  \"userID\": \"9b183216-64fe-4c4e-8199-f6cde187dd4a\"\r\n}"
+            },
+            "url": {
+              "raw": "https://demoqa.com/BookStore/v1/Books",
+              "protocol": "https",
+              "host": [
+                "demoqa",
+                "com"
+              ],
+              "path": [
+                "BookStore",
+                "v1",
+                "Books"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "key",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "domdemoqa",
+      "value": "https://demoqa.com/"
+    },
+    {
+      "key": "Username",
+      "value": ""
+    },
+    {
+      "key": "authorized",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": "9b183216-64fe-4c4e-8199-f6cde187dd4a"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "info": {
+    "_postman_id": "cc27834f-58d9-47e3-9477-423d206491fa",
+    "name": "Prueba Técnica",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25647025",
+    "_collection_link": "https://go.postman.co/collection/25647025-cc27834f-58d9-47e3-9477-423d206491fa?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "TC 1 : Crear un Usuario",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "content-type": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 1,\r\n  \"username\": \"Virginia1234\",\r\n  \"firstName\": \"Maria Virginia\",\r\n  \"lastName\": \"Novare\",\r\n  \"email\": \"mariavirginivarese@gmail.com\",\r\n  \"password\": \"Mila1209\",\r\n  \"phone\": \"+34614647429\",\r\n  \"userStatus\": 0\r\n}"
+        },
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/user",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "user"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC 2 : Consultar usuario",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/user/?username=Virginia1234",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "user",
+            ""
+          ],
+          "query": [
+            {
+              "key": "username",
+              "value": "Virginia1234",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC 3 : Consultar los perros vendidos.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "const respuesta = pm.response.json();\r",
+              "const formattedOutput = respuesta.map(pet => {\r",
+              "  return {\r",
+              "    id: pet.id,\r",
+              "    name: pet.name\r",
+              "  };\r",
+              "});\r",
+              "\r",
+              "\r",
+              "console.log(formattedOutput);\r",
+              "\r",
+              "pm.environment.set('formattedPetNames', JSON.stringify(formattedOutput));\r",
+              "\r",
+              "class PetAnalyzer {\r",
+              "  constructor(petData) {\r",
+              "    this.petData = petData;\r",
+              "  }\r",
+              "\r",
+              "  findDuplicateNames() {\r",
+              "    const nameCountMap = {};\r",
+              "    this.petData.forEach(pet => {\r",
+              "      const name = pet.name;\r",
+              "      if (nameCountMap[name]) {\r",
+              "        nameCountMap[name]++;\r",
+              "      } else {\r",
+              "        nameCountMap[name] = 1;\r",
+              "      }\r",
+              "    });\r",
+              "    return nameCountMap;\r",
+              "  }\r",
+              "}\r",
+              "\r",
+              "// Obtener la respuesta actual del request\r",
+              "const responseJson = pm.response.json();\r",
+              "\r",
+              "// Crear una instancia de PetAnalyzer con los datos de las mascotas\r",
+              "const petAnalyzer = new PetAnalyzer(responseJson);\r",
+              "\r",
+              "// Identificar los nombres de mascotas iguales\r",
+              "const duplicateNames = petAnalyzer.findDuplicateNames();\r",
+              "\r",
+              "// Imprimir los resultados\r",
+              "console.log('Nombres de mascotas iguales:', duplicateNames);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://petstore.swagger.io/v2/pet/findByStatus?status=sold",
+          "protocol": "http",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet",
+            "findByStatus"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "sold"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC 4 : Determinar cuantas mascotas se llaman igual.",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

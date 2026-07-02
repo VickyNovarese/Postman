@@ -1,0 +1,3067 @@
+{
+  "info": {
+    "_postman_id": "6c18bb78-10b5-4104-a911-74028f14e099",
+    "name": "STICKERS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25647025",
+    "_collection_link": "https://go.postman.co/collection/25647025-6c18bb78-10b5-4104-a911-74028f14e099?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "PRECONDITIONS",
+      "item": [
+        {
+          "name": "Create Board Stickers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"boardsticker\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/board?name=Stickers&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "board"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Stickers"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get frame Stickers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/boards/{{boardsticker}}/memberships?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "boards",
+                "{{boardsticker}}",
+                "memberships"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create List Caritas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"listscaritas\",body.id)\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/lists?name=Stickers Caritas&idBoard={{boardsticker}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Stickers Caritas"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{boardsticker}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create List Computer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"listscomputer\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/lists?name=Stickers computer&idBoard={{boardsticker}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Stickers computer"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{boardsticker}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create List Perritos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"listsperritos\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/lists?name=Stickers Perritos&idBoard={{boardsticker}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Stickers Perritos"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{boardsticker}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Card Caritas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"cardcarita\",body.id)\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/Cards?name=cardcarita&idList={{listscaritas}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "cardcarita"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{listscaritas}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Card Perrito",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"cardperrito\",body.id)\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/Cards?name=cardperrito&idList={{listsperritos}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "cardperrito"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{listsperritos}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create card Computer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json()\r",
+                  "pm.collectionVariables.set(\"cardcomputer\",body.id)\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/Cards?name=cardcomputer&idList={{listscomputer}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "cardcomputer"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{listscomputer}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC1: Validate add a sticker on the left side of a card",
+      "item": [
+        {
+          "name": "Sticker Pete-computer",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "\r",
+                  "var stickersposibles = [\"pete-completed\",\"pete-shipped\",\"pete-alert\",\"pete-confused\",\"pete-happy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"stipete1\",body.id)\r",
+                  "//const imagenelegida = imagen[Math.floor(Math.random() * imagen.length)];\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": -10 ,\r\n  \"rotate\":0,\r\n  \"top\": 50,\r\n  \"zIndex\":1\r\n}"
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sticker carita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"sticari1\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"pete-completed\",\"pete-shipped\",\"pete-alert\",\"pete-confused\",\"pete-happy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\":-5,\r\n  \"rotate\":120,\r\n  \"top\": 90,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sticker Perrito",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"taco-clean\",\"taco-celebrate\",\"taco-robot\",\"taco-love\", \"taco-trophy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"stiper1\",body.id)\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": -60,\r\n  \"rotate\":25,\r\n  \"top\": 40,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC2: Validate add a sticker on the right side of a card",
+      "item": [
+        {
+          "name": "Sticker Pete-computer 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"stipete2\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "\r",
+                  "var stickersposibles = [\"pete-completed\",\"pete-shipped\",\"pete-alert\",\"pete-confused\",\"pete-happy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 90,\r\n  \"rotate\":120,\r\n  \"top\": 40,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sticker carita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"sticari2\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"smile\",\"frown\",\"laugh\",\"huh\",\"thumbsup\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 78 ,\r\n  \"rotate\":358,\r\n  \"top\": 49,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sticker Perrito",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"taco-clean\",\"taco-celebrate\",\"taco-robot\",\"taco-love\", \"taco-trophy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"stiper2\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 100,\r\n  \"rotate\":358,\r\n  \"top\": 100,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC3: Validate add a sticker on the center of a card",
+      "item": [
+        {
+          "name": "Sticker Pete-Computer",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "\r",
+                  "var stickersposibles = [\"pete-completed\",\"pete-shipped\",\"pete-alert\",\"pete-confused\",\"pete-happy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"stipete3\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 34,\r\n  \"rotate\":0,\r\n  \"top\": 34,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sticker Perrito",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"taco-clean\",\"taco-celebrate\",\"taco-robot\",\"taco-love\", \"taco-trophy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"stiper3\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 40 ,\r\n  \"rotate\":1,\r\n  \"top\": 40,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sticker carita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"sticari3\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"smile\",\"frown\",\"laugh\",\"huh\",\"thumbsup\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 45 ,\r\n  \"rotate\":2,\r\n  \"top\": 45,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC4: Validate add a sticker on the top of a card",
+      "item": [
+        {
+          "name": "Sticker Pete-Computer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"stipete4\",body.id)\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"pete-completed\",\"pete-shipped\",\"pete-alert\",\"pete-confused\",\"pete-happy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 89,\r\n  \"rotate\":0,\r\n  \"top\": 0,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sticker carita",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"smile\",\"frown\",\"laugh\",\"huh\",\"thumbsup\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"sticari4\",body.id)\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 34 ,\r\n  \"rotate\":0,\r\n  \"top\": -10,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sticker Perrito",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"taco-clean\",\"taco-celebrate\",\"taco-robot\",\"taco-love\", \"taco-trophy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"stiper4\",body.id)\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 35,\r\n  \"rotate\":120,\r\n  \"top\": -5,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC5: Validate add a sticker on the bottom of a card",
+      "item": [
+        {
+          "name": "Sticker Pete-Computer",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"pete-completed\",\"pete-shipped\",\"pete-alert\",\"pete-confused\",\"pete-happy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"stipete5\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 25 ,\r\n  \"rotate\":120,\r\n  \"top\": 80,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sticker carita",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"smile\",\"frown\",\"laugh\",\"huh\",\"thumbsup\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"sticari5\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 30 ,\r\n  \"rotate\":120,\r\n  \"top\": 85,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sticker Perrito",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var stickersposibles = [\"taco-clean\",\"taco-celebrate\",\"taco-robot\",\"taco-love\", \"taco-trophy\"];\r",
+                  "var stickerelegido = Math.floor(Math.random() * stickersposibles.length);\r",
+                  "\r",
+                  "var stickerelegido = stickersposibles[stickerelegido];\r",
+                  "pm.environment.set(\"stickerelegido\", stickerelegido);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"stiper5\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"image\": \"{{stickerelegido}}\",\r\n  //\"imageUrl\": \"https://d2k1ftgv7pobq7.cloudfront.net/images/stickers/pete-shipped.png\",\r\n  \"left\": 40,\r\n  \"rotate\":120,\r\n  \"top\": 100,\r\n  \"zIndex\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC6: Validate update a sticker on the left side of a card",
+      "item": [
+        {
+          "name": "Move Sticker Pete-Computer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \r\n  \"left\":80,\r\n  \"rotate\":-90,\r\n  \"top\": 30,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/{{stipete2}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                "{{stipete2}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move Sticker Carita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \r\n  \"left\":85,\r\n  \"rotate\":-80,\r\n  \"top\": 30,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers/{{sticari2}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers",
+                "{{sticari2}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move Sticker Perrito",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \r\n  \"left\":87,\r\n  \"rotate\":-70,\r\n  \"top\": 30,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper2}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper2}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC7: Validate update a sticker on the right side of a card",
+      "item": [
+        {
+          "name": "Move Sticker Carita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":-10,\r\n  \"rotate\":60,\r\n  \"top\": 30,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers/{{sticari1}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers",
+                "{{sticari1}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move Sticker Pete-Computer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":-5,\r\n  \"rotate\":70,\r\n  \"top\": 30,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/{{stipete1}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                "{{stipete1}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move Sticker Perrito",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":-3,\r\n  \"rotate\":80,\r\n  \"top\": 30,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper5}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper5}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC8:Validate update a sticker on the center of a card",
+      "item": [
+        {
+          "name": "Move Sticker Perrito",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":30,\r\n  \"rotate\":-90,\r\n  \"top\": 30,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper5}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper5}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move Sticker Pete-computer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":32,\r\n  \"rotate\":-90,\r\n  \"top\": 32,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/{{stipete5}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                "{{stipete5}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move Sticker Carita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":29,\r\n  \"rotate\":-90,\r\n  \"top\": 29,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers/{{sticari5}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers",
+                "{{sticari5}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC9: Validate update a sticker on the top of a card",
+      "item": [
+        {
+          "name": "Move Sticker Pete-computer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":50,\r\n  \"rotate\":-90,\r\n  \"top\": -5,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/{{stipete4}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                "{{stipete4}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move Sticker Perrito",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":-10,\r\n  \"rotate\":-90,\r\n  \"top\": -5,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper4}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper4}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC10: Validate update a sticker on the bottom of a card",
+      "item": [
+        {
+          "name": "Move Sticker Carita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":25,\r\n  \"rotate\":45,\r\n  \"top\": 82,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers/{{sticari3}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers",
+                "{{sticari3}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move Sticker Computer-pete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":35,\r\n  \"rotate\":90,\r\n  \"top\": 67,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/{{stipete3}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                "{{stipete3}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move Sticker Perrito",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"left\":78,\r\n  \"rotate\":90,\r\n  \"top\":89,\r\n  \"zIndex\":1\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper3}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper3}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC11: Get a sticker on a card",
+      "item": [
+        {
+          "name": "Get sticker Pete",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get sticker carita",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers/{{sticari5}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers",
+                "{{sticari5}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get sticker perrito",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper2}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper2}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1887 | TC12: Validate  delete  a sticker on a card",
+      "item": [
+        {
+          "name": "Delete  Sticker  card  Computer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/{{stipete1}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                "{{stipete1}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Computer 5",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/{{stipete5}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                "{{stipete5}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Computer 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/{{stipete2}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                "{{stipete2}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Computer 3",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/{{stipete3}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                "{{stipete3}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Computer 4",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcomputer}}/stickers/{{stipete4}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcomputer}}",
+                "stickers",
+                "{{stipete4}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Perrito",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper1}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper1}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Perrito 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper2}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper2}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Perrito 3",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper3}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper3}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Perrito 4",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper4}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper4}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Perrito 5",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardperrito}}/stickers/{{stiper5}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardperrito}}",
+                "stickers",
+                "{{stiper5}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Carita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers/{{sticari1}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers",
+                "{{sticari1}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Carita 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers/{{sticari2}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers",
+                "{{sticari2}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Carita 3",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers/{{sticari3}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers",
+                "{{sticari3}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Carita 4",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers/{{sticari4}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers",
+                "{{sticari4}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete  Sticker  card  Carita 5",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check if status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/cards/{{cardcarita}}/stickers/{{sticari5}}?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "cards",
+                "{{cardcarita}}",
+                "stickers",
+                "{{sticari5}}"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "boardsticker",
+      "value": ""
+    },
+    {
+      "key": "listscaritas",
+      "value": ""
+    },
+    {
+      "key": "listsperritos",
+      "value": ""
+    },
+    {
+      "key": "listscomputer",
+      "value": ""
+    },
+    {
+      "key": "cardperrito",
+      "value": ""
+    },
+    {
+      "key": "cardcarita",
+      "value": ""
+    },
+    {
+      "key": "stipetevac",
+      "value": ""
+    },
+    {
+      "key": "cardcomputer",
+      "value": ""
+    },
+    {
+      "key": "stipeteshi",
+      "value": ""
+    },
+    {
+      "key": "stipeteale",
+      "value": ""
+    },
+    {
+      "key": "stipetehappy",
+      "value": ""
+    },
+    {
+      "key": "stipeteconfused",
+      "value": ""
+    },
+    {
+      "key": "sticker2",
+      "value": ""
+    },
+    {
+      "key": "stipete5",
+      "value": ""
+    },
+    {
+      "key": "stipete1",
+      "value": ""
+    },
+    {
+      "key": "sticari",
+      "value": ""
+    },
+    {
+      "key": "stiper1",
+      "value": ""
+    },
+    {
+      "key": "sticari2",
+      "value": ""
+    },
+    {
+      "key": "sticari1",
+      "value": ""
+    },
+    {
+      "key": "stiper2",
+      "value": ""
+    },
+    {
+      "key": "sticari3",
+      "value": ""
+    },
+    {
+      "key": "stiper3",
+      "value": ""
+    },
+    {
+      "key": "stiper5",
+      "value": ""
+    },
+    {
+      "key": "sticari5",
+      "value": ""
+    },
+    {
+      "key": "stipete2",
+      "value": ""
+    },
+    {
+      "key": "stipete4",
+      "value": ""
+    },
+    {
+      "key": "sticari4",
+      "value": ""
+    },
+    {
+      "key": "stiper4",
+      "value": ""
+    },
+    {
+      "key": "stipete3",
+      "value": ""
+    }
+  ]
+}

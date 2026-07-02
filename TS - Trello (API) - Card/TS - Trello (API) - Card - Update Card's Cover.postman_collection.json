@@ -1,0 +1,1319 @@
+{
+  "info": {
+    "_postman_id": "0b95bf8a-d2ec-40a9-bf6c-fd270cf0b9bb",
+    "name": "TS | Trello (API) | Card | Update Card's Cover",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25647025",
+    "_collection_link": "https://go.postman.co/collection/25647025-0b95bf8a-d2ec-40a9-bf6c-fd270cf0b9bb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "PRECONDICIONES",
+      "item": [
+        {
+          "name": "Crear un Board",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idboard\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Deberia crearse un board\",()=> {\r",
+                  "   pm.response.to.have.status(200)\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{DOM}}/Board?token={{TOKEN}}&key={{KEY}}&name=PRUEBAS DE COVER",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Board"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                },
+                {
+                  "key": "name",
+                  "value": "PRUEBAS DE COVER"
+                },
+                {
+                  "key": "idOrganization",
+                  "value": "63dbc6b22d12f059ccf86129",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Lista cover URL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idLiURL\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Deberia crearse un Lista cover URL\",()=> {\r",
+                  "   pm.response.to.have.status(200)\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{DOM}}/lists?name={Lista Cover URL}&idBoard={{idboard}}&token={{TOKEN}}& key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "{Lista Cover URL}"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idboard}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": " key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Lista cover color",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"idLiCo\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Deberia crearse un Lista cover Color\",()=> { pm.response.to.have.status(200)\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{DOM}}/lists?name=Lista cover Color&idBoard={{idboard}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lista cover Color"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idboard}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear card URL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idCaURL\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Deberia crearse una carta en la lista Cover URL\",()=>\r",
+                  "{pm.expect(body.idList).to.be.equal(pm.collectionVariables.get(\"idLiURL\"))\r",
+                  "});\r",
+                  "pm.test(\"Deberia crearse una carta URL\",()=> {\r",
+                  "   pm.response.to.have.status(200)\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards?name=URL&idList={{idLiURL}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "URL"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{idLiURL}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Lista Cover Attachment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idLiAtta\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Deberia crearse un Lista Attachment\",()=> {\r",
+                  "   pm.response.to.have.status(200)\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{DOM}}/lists?name={Lista Cover Attachment}&idBoard={{idboard}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "{Lista Cover Attachment}"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idboard}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear card attachment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idCaAtta\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Deberia crearse una carta en la lista Cover con attachment\",()=>\r",
+                  "{pm.expect(body.idList).to.be.equal(pm.collectionVariables.get(\"idLiAtta\"))\r",
+                  "\r",
+                  "});\r",
+                  "pm.test(\"Deberia crearse una carta con attachment\",()=> {\r",
+                  "   pm.response.to.have.status(200)\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards?name=Attachment&idList={{idLiAtta}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Attachment"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{idLiAtta}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Lista Cover Imagen",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idLiIma\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Deberia crearse un Lista cover Imagen\",()=> { pm.response.to.have.status(200)\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{DOM}}/lists?name=Lista cover Imagen&idBoard={{idboard}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Lista cover Imagen"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{idboard}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear una carta Color",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idCaCo\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Deberia crearse una carta en la lista Cover con color\",()=>\r",
+                  "{pm.expect(body.idList).to.be.equal(pm.collectionVariables.get(\"idLiCo\"))\r",
+                  "\r",
+                  "});\r",
+                  "pm.test(\"Deberia crearse una carta con color\",()=> {\r",
+                  "   pm.response.to.have.status(200)\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{DOM}}/Cards?name=Color&idList={{idLiCo}}&key={{KEY}}&token={{TOKEN}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Color"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{idLiCo}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear card imagen",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body=pm.response.json()\r",
+                  "pm.collectionVariables.set(\"idCaIma\",body.id)\r",
+                  "\r",
+                  "pm.test(\"Deberia crearse una carta en la lista Cover Imagen\",()=>\r",
+                  "{pm.expect(body.idList).to.be.equal(pm.collectionVariables.get(\"idLiIma\"))\r",
+                  "\r",
+                  "});\r",
+                  "pm.test(\"Deberia crearse una carta imagen\",()=> {\r",
+                  "   pm.response.to.have.status(200)\r",
+                  "});\r",
+                  "\r",
+                  "console.log(body.cover.idUploadedBackground);\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{DOM}}/Cards?name=Imagen&idList={{idLiIma}}&token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Imagen"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{idLiIma}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC1 - Validar agregar un cover de color.",
+      "item": [
+        {
+          "name": "Agregar un cover",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "pm.test(\"Status code is 200\", () =>{\r",
+                  "    pm.response.to.have.status(200)});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const colores = [\"pink\", \"yellow\", \"lime\",\"blue\", \"black\", \"orange\", \"red\", \"purple\", \"sky\", \"green\"];\r",
+                  "\r",
+                  "const colorelegido = colores[Math.floor(Math.random() * colores.length)];\r",
+                  "\r",
+                  "var object = {\r",
+                  "                  \r",
+                  "            \"cover\": {\r",
+                  "            \"color\": colorelegido\r",
+                  "             }\r",
+                  "\r",
+                  "};\r",
+                  "pm.request.body.raw = JSON.stringify(object);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{body}}\r\n"
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards/:id?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCaCo}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC2 - Validar crear cover desde URL",
+      "item": [
+        {
+          "name": "New Request",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "\r",
+                  "var object = {\r",
+                  "                  \r",
+                  "            \"cover\": {\r",
+                  "              \"url\": \"https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixid=Mnw3MDY2fDB8MXxzZWFyY2h8MXx8aHR0cHMlM0ElMkYlMkZ1bnNwbGFzaC5jb20lMkZlcyUyRnQlMkZuYXR1cmV8ZW58MXx8fHwxNjc5MDY2OTY5&ixlib=rb-4.0.3&w=2560&h=2048&q=90\"\r",
+                  "\r",
+                  "             }\r",
+                  "\r",
+                  "};\r",
+                  "pm.request.body.raw = JSON.stringify(object);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200)});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{body}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards/:id?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCaURL}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC3 - Validar agregar un cover de imagen.",
+      "item": [
+        {
+          "name": "New Request",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "\r",
+                  "var object = {\r",
+                  "                  \r",
+                  "        \"cover\":{\r",
+                  "        \"idUploadedBackground\":\"641264fe572ceb55f5e55f89\"\r",
+                  "     \r",
+                  "        }\r",
+                  "};\r",
+                  "pm.request.body.raw = JSON.stringify(object);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200)});\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"cover\": {\r\n        \"idAttachment\": null,\r\n        \"color\": null,\r\n        \"idUploadedBackground\": \"641264fe572ceb55f5e55f89\",\r\n        \"size\": \"normal\",\r\n        \"brightness\": \"dark\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards/:id?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCaIma}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC4 - Validar agregar un cover de attachment",
+      "item": [
+        {
+          "name": "Attachment 1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "\r",
+                  "    "
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200)});\r",
+                  "\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"attachment2\", body.url)\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "             {\r\n             \"name\": \"Reportes\",\r\n             \"url\":\"https://drive.google.com/drive/folders/11eu9k0N7mlGJpsGy4fPhVgrU4PZm4QSy?usp=share_link\"\r\n              }\r\n    "
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards/:id/attachments?key={{KEY}}&token={{TOKEN}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards",
+                ":id",
+                "attachments"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCaAtta}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC5 - Validar lightness light",
+      "item": [
+        {
+          "name": "New Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Cambiar lightness light\", function () {\r",
+                  "    pm.response.to.have.status(200)});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": " {\"cover\":\r\n    {\r\n    \"size\": \"full\",\r\n    \"brightness\": \"light\"\r\n    }\r\n }\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards/:id?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCaCo}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC6 - Validar lightness dark.",
+      "item": [
+        {
+          "name": "New Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200)});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "   {\r\n       \"cover\":{\r\n        \r\n        \"size\": \"full\",\r\n        \"brightness\": \"light\"\r\n       }\r\n   }\r\n       ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards/:id?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCaCo}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC7 - Validar remover el cover de una carta imagen",
+      "item": [
+        {
+          "name": "New Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Se removió el cover de una carta\", function () {\r",
+                  "    pm.response.to.have.status(200)});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cover\": {\r\n        \"idAttachment\": null,\r\n        \"color\": null,\r\n        \"idUploadedBackground\":\"\",\r\n        \"size\": \"normal\",\r\n        \"brightness\": \"dark\"\r\n        \r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards/:id?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCaIma}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC8 - Validar actualizar el cover de una carta.",
+      "item": [
+        {
+          "name": "New Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Se actualizó el cover de la carta\", function () {\r",
+                  "    pm.response.to.have.status(200)});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "   {\r\n       \"cover\":{\r\n        \"color\":\"black\",\r\n        \"size\": \"normal\",\r\n        \"brightness\": \"dark\"\r\n       }\r\n   }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards/:id?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCaCo}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC9 - Validar agregar un cover de color con size normal",
+      "item": [
+        {
+          "name": "New Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\" Se actualizo la medida de la carta a size full\", function () {\r",
+                  "    pm.response.to.have.status(200)});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " {\"cover\":\r\n    {\r\n    \"size\": \"normal\",\r\n    \"brightness\": \"dark\"\r\n    }\r\n }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DOM}}/Cards/:id?token={{TOKEN}}&key={{KEY}}",
+              "host": [
+                "{{DOM}}"
+              ],
+              "path": [
+                "Cards",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{KEY}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{idCaIma}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "idboard",
+      "value": ""
+    },
+    {
+      "key": "idLiURL",
+      "value": ""
+    },
+    {
+      "key": "idLiAtta",
+      "value": ""
+    },
+    {
+      "key": "idLiColor",
+      "value": ""
+    },
+    {
+      "key": "idLiIma",
+      "value": ""
+    },
+    {
+      "key": "idCaIma",
+      "value": ""
+    },
+    {
+      "key": "idCaColor",
+      "value": ""
+    },
+    {
+      "key": "idCaAtta",
+      "value": ""
+    },
+    {
+      "key": "idCaURL",
+      "value": ""
+    },
+    {
+      "key": "idAttachment",
+      "value": ""
+    },
+    {
+      "key": "idLiCo",
+      "value": ""
+    },
+    {
+      "key": "idCaCo",
+      "value": ""
+    },
+    {
+      "key": "colorcover",
+      "value": ""
+    },
+    {
+      "key": "Attachmentcover",
+      "value": ""
+    },
+    {
+      "key": "Attachment",
+      "value": ""
+    },
+    {
+      "key": "attachment1",
+      "value": ""
+    },
+    {
+      "key": "attachment2",
+      "value": ""
+    }
+  ]
+}
