@@ -33,7 +33,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{DOM}}/lists?name={LISTA 4}&idBoard=63ffc1663302c02b4d35302c&token={{TOKEN}}&key={{KEY}}",
+              "raw": "{{DOM}}/lists?name={LISTA 4}&idBoard={{idBoard}}&token={{TOKEN}}&key={{KEY}}",
               "host": [
                 "{{DOM}}"
               ],
@@ -47,7 +47,7 @@
                 },
                 {
                   "key": "idBoard",
-                  "value": "63ffc1663302c02b4d35302c"
+                  "value": "{{idBoard}}"
                 },
                 {
                   "key": "token",
@@ -126,7 +126,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "https://api.trello.com/1/lists/63ffc1a93cf96d5531d04501/moveAllCards?idBoard=63ffc1663302c02b4d35302c&idList=63ffc1a93cf96d5531d04501&key=bdc884dd346b8521f4690d858d9cdab4&token=ATTA38a2da0a3e657eae14d1b728b7b5b93793f9b871549fa6daa25d23525f311c6260FBCCF8",
+              "raw": "https://api.trello.com/1/lists/63ffc1a93cf96d5531d04501/moveAllCards?idBoard={{idBoard}}&idList=63ffc1a93cf96d5531d04501&key={{KEY}}&token={{TOKEN}}",
               "protocol": "https",
               "host": [
                 "api",
@@ -142,7 +142,7 @@
               "query": [
                 {
                   "key": "idBoard",
-                  "value": "63ffc1663302c02b4d35302c"
+                  "value": "{{idBoard}}"
                 },
                 {
                   "key": "idList",
@@ -150,11 +150,11 @@
                 },
                 {
                   "key": "key",
-                  "value": "bdc884dd346b8521f4690d858d9cdab4"
+                  "value": "{{KEY}}"
                 },
                 {
                   "key": "token",
-                  "value": "ATTA38a2da0a3e657eae14d1b728b7b5b93793f9b871549fa6daa25d23525f311c6260FBCCF8"
+                  "value": "{{TOKEN}}"
                 }
               ]
             }
@@ -229,7 +229,7 @@
     "bearer": [
       {
         "key": "token",
-        "value": "b24132073659e7cd27ee4afaaa94ee71e1f7720a96cca4c3626651bb4aab34cb",
+        "value": "{{TOKEN}}",
         "type": "string"
       }
     ]
