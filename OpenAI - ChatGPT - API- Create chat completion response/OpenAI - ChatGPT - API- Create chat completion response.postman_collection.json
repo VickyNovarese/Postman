@@ -1,0 +1,168 @@
+{
+  "info": {
+    "_postman_id": "246a5c77-c433-4257-967d-88c8be14277e",
+    "name": "OpenAI | ChatGPT | API: Create chat completion response",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25647025",
+    "_collection_link": "https://go.postman.co/collection/25647025-246a5c77-c433-4257-967d-88c8be14277e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Preconditions",
+      "item": [
+        {
+          "name": "Verificar la existencia del modelo y token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Verify Model Existence\", () => {\r",
+                  " \r",
+                  "  pm.response.to.have.status(200);\r",
+                  "  const responseBody = pm.response.json();\r",
+                  "  const desiredModel = \"gpt-3.5-turbo-0613\";\r",
+                  "  pm.expect(responseBody.data.some(model => model.id === desiredModel)).to.be.true;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Verify token exists\",()=> {\r",
+                  "    pm.expect(responseBody.Authorization).to.not.be.null;\r",
+                  "    //pm.expect(responseBody.Authorization).to.not.be.undefined;\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAI}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://api.openai.com/v1/models",
+              "protocol": "https",
+              "host": [
+                "api",
+                "openai",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "models"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5087 | TC1: Validate user creates a chat completion by API.",
+      "item": [
+        {
+          "name": "make request to  endpoint chat completion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Check if status code is 200\",  ()=> {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Check if response has format json\", ()=> {\r",
+                  "    pm.response.to.be.json;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Check if json has an ID\", ()=> {\r",
+                  "    pm.response.to.have.jsonBody(\"id\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Check if json has an object of chat.completion\", () => {\r",
+                  "    \r",
+                  "  pm.expect(body.object).to.eql(\"chat.completion\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Check if json has choices array with at least one object\", () => {\r",
+                  "  pm.expect(body).to.have.property(\"choices\").that.is.an('array');\r",
+                  "  pm.expect(body.choices).to.have.length.above(0);\r",
+                  "  body.choices.forEach((choice) => {\r",
+                  "    pm.expect(choice).to.have.property(\"index\");\r",
+                  "    pm.expect(choice).to.have.property(\"message\").that.is.an('object');\r",
+                  "    pm.expect(choice.message).to.have.property(\"role\");\r",
+                  "    pm.expect(choice.message).to.have.property(\"content\");\r",
+                  "    pm.expect(choice).to.have.property(\"finish_reason\");\r",
+                  "  });\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "pm.test('Check if json contains an \"usage\" object with \"prompt_tokens\", \"completion_tokens\", and \"total_tokens\" properties', () => {\r",
+                  "    pm.expect(body).to.have.property(\"usage\").that.is.an('object');\r",
+                  "    pm.expect(body.usage).to.have.property(\"prompt_tokens\");\r",
+                  "    pm.expect(body.usage).to.have.property(\"completion_tokens\");\r",
+                  "    pm.expect(body.usage).to.have.property(\"total_tokens\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{OPENAI_API_KEY}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": " Bearer {{open_ai_api_key}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": " {\r\n    \"model\": \"gpt-3.5-turbo\",\r\n    \"messages\": [{\"role\": \"user\", \"content\": \"Hello!\"}]\r\n  }"
+            },
+            "url": {
+              "raw": "https://api.openai.com/v1/chat/completions",
+              "protocol": "https",
+              "host": [
+                "api",
+                "openai",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "chat",
+                "completions"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -30,7 +30,11 @@
             "method": "POST",
             "header": [],
             "url": {
+<<<<<<< HEAD
               "raw": "https://api.trello.com/1/boards/?name=Tablero de trello&key={{Key}}&token={{Token}}&idOrganization={{idOrganization}}",
+=======
+              "raw": "https://api.trello.com/1/boards/?name=Tablero de trello&key={{Key}}&token={{Token}}&idOrganization=6751c79bac0296eff0077270",
+>>>>>>> 590eba4 (New collections)
               "protocol": "https",
               "host": [
                 "api",
@@ -57,7 +61,11 @@
                 },
                 {
                   "key": "idOrganization",
+<<<<<<< HEAD
                   "value": "idOrganization"
+=======
+                  "value": "6751c79bac0296eff0077270"
+>>>>>>> 590eba4 (New collections)
                 }
               ]
             }
@@ -4907,4 +4915,8 @@
       "value": "6780dd9f1c53826c43d14c58"
     }
   ]
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 590eba4 (New collections)
